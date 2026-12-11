@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: smartinvest-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_DDL
+        value: update
+  - type: web
+    name: smartinvest-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
+    dockerCommand: nginx -g "daemon off;"
+    healthCheckPath: /
+    envVars:
+      - key: SMARTINVEST_BACKEND_URL
+        sync: false
